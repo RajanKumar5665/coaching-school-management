@@ -1,0 +1,67 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rajan-portfolio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/mern project/rajan-portfolio/node_modules/vite/bin/vite.js",
+        "C:/mern project/rajan-portfolio",
+        "--port",
+        "5190",
+        "--strictPort"
+      ],
+      "port": 5190
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--workspace=backend"
+      ],
+      "port": 4100,
+      "env": {
+        "PORT": "4100",
+        "CORS_ORIGINS": "http://localhost:5173,http://localhost:5174,http://localhost:5180,http://localhost:3000,http://localhost:5181,http://localhost:5182",
+        "INSTITUTE_PORTAL_URL": "http://localhost:5181"
+      }
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--workspace=web",
+        "--",
+        "--port",
+        "5181",
+        "--strictPort"
+      ],
+      "port": 5181,
+      "env": {
+        "API_PROXY_TARGET": "http://localhost:4100"
+      }
+    },
+    {
+      "name": "web-subdomain",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--workspace=web",
+        "--",
+        "--port",
+        "5182",
+        "--strictPort"
+      ],
+      "port": 5182,
+      "env": {
+        "API_PROXY_TARGET": "http://localhost:4100",
+        "VITE_SITE_DOMAIN": "localhost"
+      }
+    }
+  ]
+}

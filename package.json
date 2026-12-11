@@ -1,0 +1,35 @@
+{
+  "name": "education-saas-platform",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Multi-Tenant School & Coaching Management SaaS Platform",
+  "workspaces": [
+    "backend",
+    "frontend/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "test:backend": "npm test --workspace=backend",
+    "migrate": "npm run migrate --workspace=backend",
+    "seed": "npm run seed --workspace=backend",
+    "dev:web": "npm run dev --workspace=web",
+    "build:web": "npm run build --workspace=web",
+    "lint": "eslint .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0",
+    "prettier": "^3.10.1",
+    "rollup": "npm:@rollup/wasm-node@4.69.2"
+  },
+  "type": "module",
+  "overrides": {
+    "rollup": "$rollup"
+  }
+}
